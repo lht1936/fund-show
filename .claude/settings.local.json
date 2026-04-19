@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add *)",
+      "Bash(/Applications/Postgres.app/Contents/Versions/latest/bin/createdb fund_show)",
+      "Bash(/Applications/Postgres.app/Contents/Versions/latest/bin/psql -l)",
+      "Bash(uv pip *)",
+      "Bash(pip index *)",
+      "WebFetch(domain:pypi.org)",
+      "Bash(curl -s https://pypi.org/pypi/akshare/json)",
+      "Bash(python3 -c \"import sys, json; data=json.load\\(sys.stdin\\); versions=sorted\\(data['releases'].keys\\(\\), key=lambda v: [int\\(p\\) if p.isdigit\\(\\) else p for p in v.split\\('.'\\)]\\); print\\('Latest 10 versions:'\\); print\\('\\\\n'.join\\(versions[-10:]\\)\\); print\\('\\\\n1.11.64 exists:', '1.11.64' in data['releases']\\)\")"
+    ]
+  }
+}
